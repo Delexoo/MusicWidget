@@ -110,8 +110,23 @@ pub fn run() {
                 .menu(&menu)
                 .tooltip("MusicWidget")
                 .on_menu_event(|app, event| match event.id.as_ref() {
-                    "show" | "dashboard" => {
+                    "show" => {
                         let _ = show_main_window(app.clone());
+                        let _ = app.emit("musicwidget://open-dashboard", ());
+                    }
+                    "dashboard" => {
+                        // Opening the dashboard should not snap a widget the
+                        // user already placed. Only a hidden window is put
+                        // back at the top center as part of showing it.
+                        if let Some(win) = app.get_webview_window("main") {
+                            let visible = win.is_visible().unwrap_or(false);
+                            if !visible {
+                                let _ = show_main_window(app.clone());
+                            } else {
+                                let _ = win.unminimize();
+                                let _ = win.set_focus();
+                            }
+                        }
                         let _ = app.emit("musicwidget://open-dashboard", ());
                     }
                     "quit" => app.exit(0),

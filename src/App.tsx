@@ -1,25 +1,22 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
-import { getCurrentWindow, LogicalSize } from "@tauri-apps/api/window";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import { register, unregister } from "@tauri-apps/plugin-global-shortcut";
 import { Dashboard } from "./components/Dashboard";
 import { Pill } from "./components/Pill";
-import { recenterWindow } from "./services/windowPlacement";
+import { resizeWindowAnchored } from "./services/windowPlacement";
 import { useMusicStore } from "./stores/musicStore";
 
 const PILL_SIZE = { width: 360, height: 88 };
 const DASH_SIZE = { width: 760, height: 820 };
+const PILL_MIN = { width: 280, height: 72 };
+const DASH_MIN = { width: 420, height: 440 };
 
 async function sizeWindow(open: boolean) {
   try {
-    const win = getCurrentWindow();
-    const size = open ? DASH_SIZE : PILL_SIZE;
-    await win.setSize(new LogicalSize(size.width, size.height));
-    await win.setMinSize(new LogicalSize(open ? 420 : 280, open ? 440 : 72));
-    // Resizing on Windows shifts the window. Put it back on the top center.
-    await recenterWindow();
+    await resizeWindowAnchored(open ? DASH_SIZE : PILL_SIZE, open ? DASH_MIN : PILL_MIN);
   } catch {
     /* best-effort in browser preview */
   }
