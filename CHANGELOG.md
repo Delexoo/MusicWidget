@@ -2,6 +2,11 @@
 
 All notable changes to **MusicWidget** are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.7] - 2026-12-06
+
+### Fixed
+- Opening the dashboard keeps the widget where you placed it instead of jumping to the top of the screen
+
 ## [2.3.6] - 2026-11-19
 
 ### Added

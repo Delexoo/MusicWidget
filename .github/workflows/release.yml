@@ -15,29 +15,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-node@v4
         with:
-          dotnet-version: "8.0.x"
+          node-version: 22
+          cache: npm
 
-      - name: Install Inno Setup
-        shell: pwsh
-        run: choco install innosetup -y --no-progress
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
 
       - name: Build installer
+        run: npm run tauri build
+
+      - name: Stage stable installer name
         shell: pwsh
         run: |
-          $csproj = "${{ github.workspace }}\MusicWidget\MusicWidget.csproj"
-          $match = Select-String -Path $csproj -Pattern '<Version>([^<]+)</Version>' | Select-Object -First 1
-          $version = $match.Matches[0].Groups[1].Value
-          & "${{ github.workspace }}\Installer\Build-Installer.ps1"
+          $nsisDir = "src-tauri\target\release\bundle\nsis"
+          $nsis = Get-ChildItem $nsisDir -Filter "MusicWidget_*_x64-setup.exe" |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $nsis) { throw "NSIS installer not found in $nsisDir" }
+          New-Item -ItemType Directory -Force -Path "Installer\Output" | Out-Null
+          Copy-Item $nsis.FullName "Installer\Output\MusicWidget-Setup-x64.exe" -Force
 
-      - name: Read version from csproj
+      - name: Read version
         id: ver
         shell: pwsh
         run: |
-          $match = Select-String -Path MusicWidget\MusicWidget.csproj -Pattern '<Version>([^<]+)</Version>'
-          $version = $match.Matches[0].Groups[1].Value
-          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          $conf = Get-Content src-tauri\tauri.conf.json -Raw | ConvertFrom-Json
+          "version=$($conf.version)" >> $env:GITHUB_OUTPUT
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
