@@ -41,8 +41,10 @@
   function onLeave() {
     if (dragging) return;
     clearCollapseTimer();
+    // Small delay avoids flicker when the cursor crosses into the left rail.
     collapseTimer = window.setTimeout(function () {
       collapseTimer = null;
+      if (pill.matches(":hover") || pill.contains(document.activeElement)) return;
       setExpanded(false);
     }, collapseMs);
   }

@@ -12,6 +12,8 @@
   var pillTitle = document.getElementById("pill-title");
   var pillArtist = document.getElementById("pill-artist");
   var beatsPill = document.getElementById("beats-pill");
+  var prevBtn = document.getElementById("pill-prev-btn");
+  var nextBtn = document.getElementById("pill-next-btn");
   if (!beatsPill || !pillInfo || !pillTitle || !pillArtist) return;
 
   var currentIndex = 0;
@@ -19,30 +21,30 @@
   var cycleMs = 6000;
   var timer = null;
   var paused = false;
-
-  function pickNextIndex() {
-    var next = currentIndex;
-    while (next === currentIndex) {
-      next = Math.floor(Math.random() * tracks.length);
-    }
-    return next;
-  }
+  var switching = false;
 
   function updateAria() {
     var t = tracks[currentIndex];
-    beatsPill.setAttribute("aria-label", "MusicWidget player - " + t.title + " by " + t.artist);
+    beatsPill.setAttribute(
+      "aria-label",
+      "MusicWidget player - " + t.title + " by " + t.artist
+    );
   }
 
-  function cycleTrack() {
-    if (paused) return;
-    var nextIndex = pickNextIndex();
+  function showTrack(index) {
+    var nextIndex = ((index % tracks.length) + tracks.length) % tracks.length;
+    if (nextIndex === currentIndex && !switching) return;
+
     function apply() {
       currentIndex = nextIndex;
       pillTitle.textContent = tracks[currentIndex].title;
       pillArtist.textContent = tracks[currentIndex].artist;
       pillInfo.classList.remove("is-changing");
+      switching = false;
       updateAria();
     }
+
+    switching = true;
     if (fadeMs === 0) {
       apply();
       return;
@@ -51,15 +53,57 @@
     window.setTimeout(apply, fadeMs);
   }
 
+  function goNext() {
+    showTrack(currentIndex + 1);
+    resetTimer();
+  }
+
+  function goPrev() {
+    showTrack(currentIndex - 1);
+    resetTimer();
+  }
+
+  function autoCycle() {
+    if (paused || switching) return;
+    goNext();
+  }
+
+  function resetTimer() {
+    if (timer) window.clearInterval(timer);
+    timer = window.setInterval(autoCycle, cycleMs);
+  }
+
   function setPaused(next) {
     paused = next;
   }
 
-  beatsPill.addEventListener("mouseenter", function () { setPaused(true); });
-  beatsPill.addEventListener("mouseleave", function () { setPaused(false); });
-  beatsPill.addEventListener("focusin", function () { setPaused(true); });
-  beatsPill.addEventListener("focusout", function () { setPaused(false); });
+  beatsPill.addEventListener("mouseenter", function () {
+    setPaused(true);
+  });
+  beatsPill.addEventListener("mouseleave", function () {
+    setPaused(false);
+  });
+  beatsPill.addEventListener("focusin", function () {
+    setPaused(true);
+  });
+  beatsPill.addEventListener("focusout", function () {
+    setPaused(false);
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      goPrev();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      goNext();
+    });
+  }
 
   updateAria();
-  timer = window.setInterval(cycleTrack, cycleMs);
+  resetTimer();
 })();

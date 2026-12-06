@@ -3,27 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Help - MusicWidget</title>
-  <meta name="description" content="User manual for MusicWidget - the floating desktop music player for Windows. Not affiliated with Microsoft." />
+  <title>Guide — MusicWidget</title>
+  <meta name="description" content="Guide for MusicWidget — the floating desktop music player for Windows." />
   <meta name="musicwidget-repo" content="Delexoo/MusicWidget" />
   <base href="./" />
   <link rel="icon" href="assets/app-icon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/help.css" />
 </head>
 <body>
 
   <header class="header">
-    <a class="brand" href="./">MusicWidget.</a>
+    <a class="brand" href="./">MusicWidget</a>
     <nav class="nav" aria-label="Site">
       <a href="./">Home</a>
-      <a href="help.html" class="active">Help</a>
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="help.html" class="active">Guide</a>
       <a href="https://github.com/Delexoo/MusicWidget" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn-dl" id="download-link" href="#">Download</a>
+      <a class="btn-dl" id="download-link" href="downloads/MusicWidget-Setup-x64.exe">Download</a>
     </nav>
   </header>
 
@@ -33,8 +31,9 @@
       <ul class="toc" id="toc">
         <li><a href="#getting-started">Getting started</a></li>
         <li><a href="#widget">Widget</a></li>
+        <li><a href="#effects">EFX</a></li>
         <li><a href="#dashboard">Dashboard</a></li>
-        <li><a href="#playlists-downloading">Playlists &amp; downloading music</a></li>
+        <li><a href="#playlists-downloading">Playlists &amp; downloads</a></li>
         <li><a href="#playback">Playback</a></li>
         <li><a href="#shortcuts">Shortcuts</a></li>
         <li><a href="#youtube-cookies">YouTube cookies</a></li>
@@ -46,20 +45,15 @@
 
     <main class="content">
       <div class="page-hero">
-        <h1>Help &amp; manual</h1>
-        <p>Everything you need to install MusicWidget, manage playlists, and control the floating player on Windows.</p>
-        <div class="tags">
-          <span class="tag">Windows 10 / 11</span>
-          <span class="tag">64-bit</span>
-          <span class="tag">No account</span>
-          <span class="tag">Local playback</span>
-        </div>
+        <p class="eyebrow">Guide</p>
+        <h1>How MusicWidget works</h1>
+        <p>Install, build playlists, download audio, and control the floating player.</p>
       </div>
 
       <nav class="quick-grid" aria-label="Popular topics">
         <a class="quick-card" href="#getting-started">
           <span class="quick-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <svg viewBox="0 0 24 24" data-fill><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </span>
           <span class="quick-text">
             <strong>Quick start</strong>
@@ -98,7 +92,7 @@
       <section id="getting-started">
         <div class="section-head">
           <span class="section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <svg viewBox="0 0 24 24" data-fill><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </span>
           <h2>Getting started</h2>
         </div>
@@ -168,7 +162,7 @@
         <p>Press <kbd>Alt</kbd> + <kbd>\</kbd> to slide off the nearest edge, or click the chevron tab <span class="ui-icon chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4z"/></svg></span> at the top of your screen.</p>
 
         <h3>Expanded controls</h3>
-        <p>Hover to reveal loop <span class="ui-img" aria-hidden="true"><img src="assets/loop.png" alt="" /></span> and settings <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z\"/></svg></span>.</p>
+        <p>Hover to reveal loop <span class="ui-img" aria-hidden="true"><img src="assets/loop.png" alt="" /></span> and settings <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></span>.</p>
       </section>
 
       <section id="effects">
@@ -176,13 +170,14 @@
           <span class="section-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 5v14"/></svg>
           </span>
-          <h2>Effects</h2>
+          <h2>EFX</h2>
         </div>
-        <p class="lead">Bass, hall reverb, and AI vocal remover live in the dashboard footer.</p>
+        <p class="lead">Open the <strong>EFX</strong> button in the dashboard footer for live effects.</p>
         <ul class="list">
-          <li><strong>Bass</strong> — cycle Off → 1 → 2 → 3 (lowshelf-style boost)</li>
-          <li><strong>Reverb</strong> — cycle Off → 25% → 50% → 75% → 100% without restarting playback</li>
-          <li><strong>Vocal remover</strong> — UVR-MDX HQ instrumental (WAV). Remembers per track; crossfades when ready. First use downloads Python tools and the model.</li>
+          <li><strong>Bass</strong> — Off / 1 / 2 / 3</li>
+          <li><strong>Reverb</strong> — continuous slider from 0–100%</li>
+          <li><strong>Vocals</strong> — toggle original mix ↔ MDX HQ instrumental</li>
+          <li><strong>Speed</strong> — 0.5x–2.0x with a 1.0x reset</li>
         </ul>
       </section>
 
@@ -194,7 +189,7 @@
           <h2>Dashboard</h2>
         </div>
         <p class="lead">Your control center for playlists, downloads, and playback.</p>
-        <p>Open with <kbd>Ctrl</kbd> + <kbd>\</kbd> or the gear button <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z\"/></svg></span>.</p>
+        <p>Open with <kbd>Ctrl</kbd> + <kbd>\</kbd> or the gear button <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></span>.</p>
 
         <ul class="list">
           <li><strong>Playlists sidebar</strong> - create, rename, delete, and pin playlists</li>
@@ -215,7 +210,7 @@
           <h2>Playlists &amp; downloading music</h2>
         </div>
         <p class="lead">Create playlists (folders), add local files, or download from links.</p>
-        <p>Default library location: <code>%USERPROFILE%\\Music\\MusicWidget</code></p>
+        <p>Default library location: <code>%USERPROFILE%\Music\MusicWidget</code></p>
 
         <h3>Create a playlist</h3>
         <ol class="steps">
@@ -223,7 +218,7 @@
             <span class="step-num">1</span>
             <div class="step-body">
               <strong>Open the dashboard</strong>
-              <span>Press <kbd>Ctrl</kbd> + <kbd>\</kbd> or click the <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z\"/></svg></span> gear on the widget.</span>
+              <span>Press <kbd>Ctrl</kbd> + <kbd>\</kbd> or click the <span class="ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.7 7.7 0 0 1-1.62-.94l-.36-2.54a.5.5 0 0 0-.47-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7.7 7.7 0 0 1-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.04.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></span> gear on the widget.</span>
             </div>
           </li>
           <li>
@@ -288,7 +283,7 @@
       <section id="playback">
         <div class="section-head">
           <span class="section-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg viewBox="0 0 24 24" data-fill><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </span>
           <h2>Playback</h2>
         </div>
@@ -465,8 +460,14 @@
   </div>
 
   <footer class="footer">
-    <p>&copy; Delexo | <a href="./">Home</a> | <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a> | <a href="https://github.com/Delexoo/MusicWidget" target="_blank" rel="noopener">GitHub</a> | <a href="https://delexo.store" target="_blank" rel="noopener">delexo.store</a></p>
-    <p class="footer-disclaimer">MusicWidget is an independent product by Delexo. It is not affiliated with, endorsed by, or associated with Microsoft Corporation.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="help.html">Guide</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/Delexoo/MusicWidget" target="_blank" rel="noopener">GitHub</a>
+      <span>© 2026 Delexo</span>
+    </nav>
   </footer>
 
   <script src="js/help.js"></script>
