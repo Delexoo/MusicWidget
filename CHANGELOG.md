@@ -2,6 +2,11 @@
 
 All notable changes to **MusicWidget** are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.10] - 2026-12-06
+
+### Changed
+- App, tray, installer, and site icon is a rounded square
+
 ## [2.3.9] - 2026-12-06
 
 ### Changed
