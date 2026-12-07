@@ -6,7 +6,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { register, unregister } from "@tauri-apps/plugin-global-shortcut";
 import { Dashboard } from "./components/Dashboard";
 import { Pill } from "./components/Pill";
-import { resizeWindowAnchored } from "./services/windowPlacement";
+import { resizeWindowAnchored, startClickThrough } from "./services/windowPlacement";
 import { useMusicStore } from "./stores/musicStore";
 
 const PILL_SIZE = { width: 360, height: 88 };
@@ -31,6 +31,8 @@ export default function App() {
   useEffect(() => {
     void hydrate();
   }, [hydrate]);
+
+  useEffect(() => startClickThrough(), []);
 
   useEffect(() => {
     // Startup already places the pill at the top center. Resizing on this

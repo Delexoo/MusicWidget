@@ -1,6 +1,7 @@
 import { openUrl } from "@tauri-apps/plugin-opener";
 import {
   currentMonitor,
+  cursorPosition,
   getCurrentWindow,
   LogicalSize,
   PhysicalPosition,
@@ -28,13 +29,13 @@ export async function resizeWindowAnchored(
   const beforePos = await win.outerPosition();
   const beforeSize = await win.outerSize();
   const monitor = await currentMonitor();
-  const scale = await win.scaleFactor();
-  const shrinking =
-    Math.round(size.width * scale) < beforeSize.width - 1 ||
-    Math.round(size.height * scale) < beforeSize.height - 1;
 
-  if (shrinking) {
+  // Drop the minimum before shrinking. Windows ignores a size below the
+  // current minimum, which left the closed dashboard as a tall invisible window.
+  try {
     await win.setMinSize(new LogicalSize(min.width, min.height));
+  } catch {
+    /* capability may omit set-min-size */
   }
   await win.setSize(new LogicalSize(size.width, size.height));
 
@@ -50,10 +51,74 @@ export async function resizeWindowAnchored(
     y = clamp(y, minY, Math.max(minY, maxY));
   }
   await win.setPosition(new PhysicalPosition(x, y));
+}
 
-  if (!shrinking) {
-    await win.setMinSize(new LogicalSize(min.width, min.height));
-  }
+const HIT_SELECTOR =
+  "[data-hit], [data-dashboard], [data-dashboard-toggle], [data-drag-handle], [role='dialog'], .app-modal-backdrop";
+
+/**
+ * The window is transparent and always on top. Empty space must not take the
+ * mouse, including the area left behind when the dashboard collapses.
+ */
+export function startClickThrough() {
+  let stopped = false;
+  let ignoring = false;
+  let pointerDown = false;
+
+  const onDown = () => {
+    pointerDown = true;
+  };
+  const onUp = () => {
+    pointerDown = false;
+  };
+  window.addEventListener("pointerdown", onDown);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onUp);
+
+  const tick = async () => {
+    if (stopped || pointerDown) return;
+    try {
+      const win = getCurrentWindow();
+      const [cursor, origin, size, scale] = await Promise.all([
+        cursorPosition(),
+        win.outerPosition(),
+        win.outerSize(),
+        win.scaleFactor(),
+      ]);
+      const inside =
+        cursor.x >= origin.x &&
+        cursor.y >= origin.y &&
+        cursor.x < origin.x + size.width &&
+        cursor.y < origin.y + size.height;
+      let interactive = false;
+      if (inside) {
+        const dpr = window.devicePixelRatio || scale;
+        const x = (cursor.x - origin.x) / dpr;
+        const y = (cursor.y - origin.y) / dpr;
+        const el = document.elementFromPoint(x, y);
+        interactive = el instanceof Element && !!el.closest(HIT_SELECTOR);
+      }
+      const nextIgnore = !interactive;
+      if (nextIgnore !== ignoring) {
+        await win.setIgnoreCursorEvents(nextIgnore);
+        ignoring = nextIgnore;
+      }
+    } catch {
+      /* browser preview has no window */
+    }
+  };
+
+  const timer = window.setInterval(() => void tick(), 32);
+  return () => {
+    stopped = true;
+    window.clearInterval(timer);
+    window.removeEventListener("pointerdown", onDown);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onUp);
+    void getCurrentWindow()
+      .setIgnoreCursorEvents(false)
+      .catch(() => undefined);
+  };
 }
 
 /** Move the widget back to the top center of the monitor it's on. */

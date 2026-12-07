@@ -2,6 +2,11 @@
 
 All notable changes to **MusicWidget** are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.8] - 2026-12-06
+
+### Fixed
+- Closing the dashboard no longer leaves an invisible window that blocks clicks on the desktop
+
 ## [2.3.7] - 2026-12-06
 
 ### Fixed

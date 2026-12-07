@@ -63,6 +63,7 @@ export function Pill() {
 
   return (
     <motion.div
+      data-hit
       className="inline-flex max-w-full items-center overflow-hidden border border-[var(--border)] bg-[var(--surface)] px-2 py-2"
       style={{
         x: shiftX,
